@@ -1,0 +1,301 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Georgia", serif;
+}
+#back-img1 {
+  background-image:url(image/Rectangle\ 4.png) ;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 20px;
+  padding-bottom: 50px;
+}
+#navbar {
+  background-color: rgba(0, 0, 0, 0.095);
+  margin: 0 45px;
+  border-radius: 25px;
+}
+#navlinks {
+  margin-left: 400px;
+}
+#links {
+  color: white;
+}
+#hero-content {
+  position: relative;
+  color: white;
+  max-width: 600px;
+  margin-left: 80px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+} 
+
+#subtitle {
+  margin-top: 10px;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+#hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+#description {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+#btn {
+  background: linear-gradient(to right, #c98a2e, #e6b45c);
+  padding: 10px 18px;
+  border-radius: 25px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+} 
+#AboutUs {
+  padding-left: 100px;
+  padding-top: 120px;
+}
+#AboutUs h2 {
+  font-size: 20px;
+  color: #c98a2e;
+  padding-bottom: 20px;
+}
+#AboutUs h3 {
+  color: #c98a2e;
+  padding-bottom: 10px;
+}
+#AboutUs p {
+  font-size: 15px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+}
+#grp1 {
+  padding: 50px 20px;
+}
+#sec2 {
+  background-color: bisque;
+  padding: 60px 20px;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+#back-img2 {
+  background-image: url(image/158b434f5d5f79a6b4f1dcc3808d67d6e6f45961.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.card-group {
+  display: flex;
+  gap: 20px;
+  padding: 20px 20px;
+}
+#Tour h3 {
+  color: white;
+  text-align: center;
+}
+#icon {
+  width: 50px;
+  margin-left: 130px;
+  padding-top: 20px;
+}
+#cardtitle {
+  color: white;
+  text-align: center;
+  margin-top: 10px;
+}
+#cardtext {
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+}
+#cc {
+  background-color: rgba(0, 0, 0, 0.478);
+  border-radius: 15px;
+  width: 300px;
+}
+#sec4 {
+  background-color: bisque;
+}
+#btnss {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding-bottom: 20px;
+}
+#btnss button {
+  background: linear-gradient(to right, #c98a2e, #e6b45c);
+  padding: 10px 18px;
+  border-radius: 25px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#rock {
+  margin-left: -220px;
+  margin-top: 50px;
+}
+#rock1 {
+  margin-right: 180px;
+  margin-top: 50px;
+}
+#rocky {
+  margin-top: 50px;
+}
+#sec6 {
+  background-color: bisque;
+}
+#rk {
+  margin-top: 50px;
+}
+#gallery {
+  text-align:end;
+  color: white;
+  font-size: 40px;
+}
+.testimonial-section {
+  background: url('image/ee6e782b824ee2f4b9bd295db8a2d1581ac5eab1.jpg') no-repeat center center/cover;
+  min-height: 400px;
+  position: relative;
+}
+
+/* Dark overlay */
+.testimonial-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Keep content above overlay */
+.testimonial-section .container {
+  position: relative;
+  z-index: 2;
+}
+.contact-section {
+  background-color: #f5e9dc; /* light beige like your design */
+}
+
+.overlay-img {
+  width: 60%;
+  bottom: -30px;
+  left: 40%;
+}
+
+/* Optional: rounded inputs like design */
+.form-control {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+/* Button color tweak */
+.btn-warning {
+  background-color: #a86b3c;
+  border: none;
+}
+.footer-section {
+  background: #f3e4d4 url('image/d92a9d7a2797351ef9ac66a2660e2b3443c213f9.png') no-repeat center;
+  background-size: cover;
+  font-size: 14px;
+}
+
+.footer-section h6 {
+  color: #5a3e2b;
+  margin-bottom: 15px;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.footer-section ul li:hover {
+  color: #a86b3c;
+}
+
+/* Newsletter styling */
+.input-group .form-control {
+  border-radius: 30px 0 0 30px;
+  padding: 10px;
+}
+
+.input-group .btn {
+  border-radius: 0 30px 30px 0;
+  background-color: #a86b3c;
+  border: none;
+  color: #fff;
+}
+
+/* b ody {
+  background: rgba(140, 80, 20, 0.5);
+} */
+
+/* NAVBAR
+.navbar {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  border-radius: 40px;
+  background: rgba(140, 80, 20, 0.5);
+  backdrop-filter: blur(10px);
+  color: white;
+  z-index: 10;
+} */
+
+/* .navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+} */
+
+
+/* HERO
+.hero {
+  height: 100vh;
+  background: url("image/Rectangle\ 4.png") no-repeat center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+} */
+
+/* .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+
+.section-2 {
+  padding: 60px 20px;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  background-color: bisque;
+}
