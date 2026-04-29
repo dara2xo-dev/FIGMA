@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLY FASHION — Wear the Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #050D1F;
+    --blue:    #0B1F4A;
+    --mid-blue:#103076;
+    --accent:  #1A5EFF;
+    --sky:     #3A8CFF;
+    --white:   #FFFFFF;
+    --off:     #F0F4FF;
+    --light:   #C8D8FF;
+    --muted:   #7A9AC8;
+    --grey-line: rgba(26,94,255,0.18);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--white);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  ::-webkit-scrollbar { width:3px; }
+  ::-webkit-scrollbar-track { background: var(--off); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+/* CURSOR */
+.cursor { position:fixed; width:10px; height:10px; background:var(–accent); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .25s, height .25s; }
+.cursor-ring { position:fixed; width:38px; height:38px; border:1.5px solid var(–accent); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:.5; transition:width .3s, height .3s; }
+
+/* LOADER */
+.loader { position:fixed; inset:0; background:var(–navy); z-index:10000; display:flex; align-items:center; justify-content:center; flex-direction:column; transition:opacity .8s ease .2s; }
+.loader.hidden { opacity:0; pointer-events:none; }
+.loader-logo { font-family:‘Bebas Neue’,sans-serif; font-size:4.5rem; letter-spacing:.5em; color:var(–white); }
+.loader-logo span { color:var(–accent); }
+.loader-bar { width:220px; height:2px; background:rgba(26,94,255,.2); margin-top:28px; overflow:hidden; }
+.loader-bar::after { content:’’; display:block; height:100%; background:var(–accent); animation:load 1.8s ease forwards; }
+@keyframes load { from{width:0} to{width:100%} }
+
+/* TICKER */
+.ticker-wrap { background:var(–accent); overflow:hidden; padding:11px 0; }
+.ticker { display:flex; white-space:nowrap; animation:tick 30s linear infinite; }
+.ticker-item { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.22em; color:var(–white); text-transform:uppercase; padding:0 56px; }
+@keyframes tick { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:26px 72px; background:transparent; transition:background .5s, padding .4s, box-shadow .4s; }
+nav.scrolled { background:rgba(5,13,31,.96); padding:16px 72px; box-shadow:0 1px 0 rgba(26,94,255,.25); }
+nav.scrolled .nav-links a { color:var(–white); }
+nav.scrolled .nav-links a:hover { color:var(–sky); }
+nav.scrolled .nav-logo { color:var(–white); }
+nav.scrolled .nav-cart { color:var(–white); }
+nav.scrolled .hamburger span { background:var(–white); }
+.nav-logo { font-family:‘Bebas Neue’,sans-serif; font-size:2.1rem; letter-spacing:.35em; color:var(–navy); text-decoration:none; transition:color .3s; }
+.nav-logo span { color:var(–accent); }
+.nav-links { display:flex; gap:44px; list-style:none; }
+.nav-links a { font-family:‘DM Mono’,monospace; font-size:.62rem; letter-spacing:.2em; color:var(–navy); text-decoration:none; text-transform:uppercase; opacity:.75; transition:opacity .3s, color .3s; position:relative; }
+.nav-links a::after { content:’’; position:absolute; bottom:-5px; left:0; width:0; height:1.5px; background:var(–accent); transition:width .4s; }
+.nav-links a:hover { opacity:1; color:var(–accent); }
+.nav-links a:hover::after { width:100%; }
+.nav-right { display:flex; align-items:center; gap:28px; }
+.nav-cart { font-family:‘DM Mono’,monospace; font-size:.62rem; letter-spacing:.18em; color:var(–navy); text-transform:uppercase; display:flex; align-items:center; gap:9px; cursor:pointer; transition:color .3s; }
+.cart-count { background:var(–accent); color:var(–white); width:20px; height:20px; border-radius:50%; font-size:.58rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { display:block; width:26px; height:1.5px; background:var(–navy); transition:all .3s; }
+
+/* HERO */
+.hero { min-height:100vh; display:grid; grid-template-columns:1fr 1.1fr; overflow:hidden; }
+.hero-left { background:var(–navy); display:flex; flex-direction:column; justify-content:flex-end; padding:100px 80px 100px 72px; position:relative; overflow:hidden; }
+.hero-left::before { content:’’; position:absolute; top:-100px; left:-100px; width:500px; height:500px; background:radial-gradient(circle, rgba(26,94,255,.35) 0%, transparent 70%); pointer-events:none; }
+.hero-eyebrow { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.35em; color:var(–sky); text-transform:uppercase; margin-bottom:30px; opacity:0; animation:up .8s ease .3s forwards; }
+.hero-title { font-family:‘Bebas Neue’,sans-serif; font-size:clamp(5.5rem,11vw,10.5rem); line-height:.88; letter-spacing:.02em; color:var(–white); margin-bottom:40px; opacity:0; animation:up .9s ease .5s forwards; }
+.hero-title .blue { color:var(–accent); }
+.hero-desc { font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.15rem; color:var(–light); line-height:1.65; max-width:360px; margin-bottom:56px; opacity:0; animation:up .9s ease .7s forwards; }
+.hero-ctas { display:flex; gap:20px; align-items:center; opacity:0; animation:up .9s ease .9s forwards; }
+@keyframes up { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.btn-blue { background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; padding:17px 42px; display:inline-block; transition:background .3s, transform .3s; position:relative; overflow:hidden; }
+.btn-blue::before { content:’’; position:absolute; top:0; left:-100%; width:100%; height:100%; background:rgba(255,255,255,.15); transition:left .4s; }
+.btn-blue:hover::before { left:100%; }
+.btn-blue:hover { background:var(–sky); transform:translateY(-2px); }
+.btn-outline { font-family:‘DM Mono’,monospace; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(–white); text-decoration:none; border-bottom:1.5px solid var(–accent); padding-bottom:3px; opacity:.75; transition:opacity .3s; }
+.btn-outline:hover { opacity:1; }
+.hero-right { position:relative; overflow:hidden; background:var(–off); }
+.hero-right img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:brightness(.8) contrast(1.05); display:block; transition:transform 8s ease; }
+.hero-right:hover img { transform:scale(1.04); }
+.hero-right-overlay { position:absolute; inset:0; background:linear-gradient(to right, var(–navy) 0%, transparent 30%); }
+.hero-badge { position:absolute; bottom:40px; left:40px; z-index:2; background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.55rem; letter-spacing:.2em; text-transform:uppercase; padding:9px 20px; }
+.hero-num { position:absolute; bottom:30px; right:30px; font-family:‘Bebas Neue’,sans-serif; font-size:9rem; line-height:1; color:rgba(26,94,255,.08); pointer-events:none; z-index:1; }
+
+/* STATS BAR */
+.stats-bar { display:grid; grid-template-columns:repeat(4,1fr); background:var(–navy); border-top:1px solid rgba(26,94,255,.3); }
+.stat { padding:40px 0; text-align:center; border-right:1px solid rgba(26,94,255,.2); }
+.stat:last-child { border-right:none; }
+.stat-num { font-family:‘Bebas Neue’,sans-serif; font-size:2.8rem; color:var(–accent); display:block; }
+.stat-label { font-family:‘DM Mono’,monospace; font-size:.55rem; letter-spacing:.2em; color:var(–muted); text-transform:uppercase; display:block; margin-top:6px; }
+
+/* SECTION LABELS */
+.s-label { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.35em; color:var(–accent); text-transform:uppercase; margin-bottom:16px; display:block; }
+.s-title { font-family:‘Bebas Neue’,sans-serif; font-size:clamp(3.2rem,6vw,6rem); letter-spacing:.03em; line-height:.92; }
+.s-title .blue { color:var(–accent); }
+.s-title .white { color:var(–white); }
+
+/* DROP */
+.drop { display:grid; grid-template-columns:1.1fr 1fr; background:var(–navy); border-top:1px solid rgba(26,94,255,.2); border-bottom:1px solid rgba(26,94,255,.2); }
+.drop-left { padding:100px 80px 100px 72px; position:relative; overflow:hidden; }
+.drop-left::after { content:‘DROP’; position:absolute; right:-40px; bottom:-30px; font-family:‘Bebas Neue’,sans-serif; font-size:18rem; color:rgba(26,94,255,.04); pointer-events:none; line-height:1; }
+.drop-left .s-title { color:var(–white); margin-bottom:24px; }
+.drop-desc { font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.05rem; color:var(–muted); line-height:1.7; max-width:380px; margin-bottom:44px; }
+.countdown { display:flex; gap:28px; align-items:flex-start; margin-bottom:50px; }
+.cd-unit { text-align:center; }
+.cd-num { font-family:‘Bebas Neue’,sans-serif; font-size:4.8rem; color:var(–accent); line-height:1; display:block; }
+.cd-lab { font-family:‘DM Mono’,monospace; font-size:.5rem; letter-spacing:.2em; color:var(–muted); text-transform:uppercase; display:block; margin-top:4px; }
+.cd-sep { font-family:‘Bebas Neue’,sans-serif; font-size:4.2rem; color:var(–accent); opacity:.35; padding-top:6px; animation:blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:.35} 50%{opacity:0} }
+.drop-right { position:relative; overflow:hidden; min-height:600px; }
+.drop-right img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:brightness(.7) saturate(1.1); display:block; transition:transform 7s ease; }
+.drop-right:hover img { transform:scale(1.05); }
+.drop-tag { position:absolute; top:24px; left:24px; background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.55rem; letter-spacing:.2em; text-transform:uppercase; padding:7px 16px; z-index:2; }
+.drop-overlay { position:absolute; inset:0; background:linear-gradient(to right, var(–navy) 0%, transparent 40%); }
+
+/* COLLECTIONS */
+.collections { padding:110px 72px; background:var(–white); }
+.coll-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:52px; }
+.view-all { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.2em; color:var(–accent); text-transform:uppercase; text-decoration:none; border-bottom:1.5px solid var(–accent); padding-bottom:2px; }
+.view-all:hover { color:var(–mid-blue); }
+.filters { display:flex; gap:0; margin-bottom:52px; border-bottom:1.5px solid var(–off); overflow-x:auto; scrollbar-width:none; }
+.filters::-webkit-scrollbar { display:none; }
+.ftab { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(–muted); padding:13px 26px; cursor:pointer; border:none; background:none; border-bottom:2px solid transparent; margin-bottom:-1.5px; transition:color .3s, border-color .3s; white-space:nowrap; }
+.ftab.active, .ftab:hover { color:var(–accent); border-bottom-color:var(–accent); }
+
+/* PRODUCT GRID */
+.pgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; }
+.pcard { position:relative; overflow:hidden; background:var(–off); cursor:pointer; transition:box-shadow .3s; }
+.pcard:hover { box-shadow:0 12px 40px rgba(26,94,255,.15); }
+.pcard.featured { grid-row:span 2; }
+.pcard.featured .pimg { aspect-ratio:unset; min-height:640px; }
+.pimg { position:relative; overflow:hidden; aspect-ratio:3/4; }
+.pimg img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; filter:brightness(.88); transition:transform .7s ease; }
+.pcard:hover .pimg img { transform:scale(1.06); }
+.pbadge { position:absolute; top:16px; right:16px; background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.5rem; letter-spacing:.15em; text-transform:uppercase; padding:5px 11px; z-index:3; }
+.pbadge.outline { background:transparent; border:1px solid var(–accent); color:var(–accent); }
+.poverly { position:absolute; inset:0; background:rgba(5,13,31,.75); display:flex; flex-direction:column; justify-content:flex-end; padding:28px; opacity:0; transition:opacity .35s; z-index:2; }
+.pcard:hover .poverly { opacity:1; }
+.quick-add { width:100%; background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; border:none; padding:14px; cursor:pointer; transition:background .3s; }
+.quick-add:hover { background:var(–sky); }
+.pinfo { padding:22px 22px 20px; background:var(–white); border-top:1.5px solid var(–off); }
+.pcat { font-family:‘DM Mono’,monospace; font-size:.5rem; letter-spacing:.25em; color:var(–accent); text-transform:uppercase; display:block; margin-bottom:6px; }
+.pname { font-family:‘Playfair Display’,serif; font-size:1rem; font-weight:700; color:var(–navy); display:block; margin-bottom:10px; }
+.pprice { font-family:‘Bebas Neue’,sans-serif; font-size:1.5rem; color:var(–accent); letter-spacing:.04em; display:block; }
+.atc { width:100%; background:var(–navy); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; border:none; padding:14px; cursor:pointer; margin-top:12px; transition:background .3s; }
+.atc:hover { background:var(–accent); }
+
+/* EDITORIAL */
+.editorial { display:grid; grid-template-columns:1fr 1.5fr 1fr; min-height:75vh; border-top:1px solid rgba(26,94,255,.1); }
+.ed { position:relative; overflow:hidden; }
+.ed img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:brightness(.55) contrast(1.1); display:block; transition:transform 7s ease; }
+.ed:hover img { transform:scale(1.04); }
+.ed-over { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:44px; background:linear-gradient(to top, rgba(5,13,31,.9) 0%, transparent 55%); }
+.ed-tag { font-family:‘DM Mono’,monospace; font-size:.55rem; letter-spacing:.25em; color:var(–sky); text-transform:uppercase; margin-bottom:12px; }
+.ed-title { font-family:‘Bebas Neue’,sans-serif; font-size:2.6rem; line-height:.95; color:var(–white); margin-bottom:8px; }
+.ed-sub { font-family:‘Playfair Display’,serif; font-style:italic; font-size:.9rem; color:rgba(200,216,255,.7); }
+.ed.center .ed-over { justify-content:center; align-items:center; text-align:center; background:rgba(5,13,31,.45); }
+.ed.center .ed-title { font-size:4.2rem; margin-bottom:18px; }
+
+/* LOOKBOOK */
+.lookbook { padding:110px 72px; background:var(–off); }
+.lb-header { margin-bottom:56px; }
+.lb-scroll { display:flex; gap:20px; overflow-x:auto; padding-bottom:18px; scrollbar-width:none; cursor:grab; }
+.lb-scroll::-webkit-scrollbar { display:none; }
+.lb-item { flex:0 0 320px; position:relative; overflow:hidden; }
+.lb-item img { width:100%; height:480px; object-fit:cover; object-position:top center; display:block; filter:brightness(.78); transition:transform .6s ease; }
+.lb-item:hover img { transform:scale(1.05); }
+.lb-label { position:absolute; bottom:20px; left:20px; font-family:‘Playfair Display’,serif; font-style:italic; font-size:1rem; color:var(–white); background:rgba(5,13,31,.7); padding:7px 16px; }
+.lb-num { position:absolute; top:16px; right:16px; font-family:‘Bebas Neue’,sans-serif; font-size:1rem; color:var(–sky); letter-spacing:.1em; }
+
+/* STORY */
+.story { padding:130px 72px; display:grid; grid-template-columns:1fr 1fr; gap:110px; align-items:center; background:var(–white); border-top:1px solid rgba(26,94,255,.08); border-bottom:1px solid rgba(26,94,255,.08); }
+.story-img-wrap { position:relative; height:640px; }
+.story-img-wrap img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:brightness(.78); display:block; }
+.story-img-wrap::before { content:’’; position:absolute; top:-18px; left:-18px; right:18px; bottom:18px; border:1.5px solid var(–accent); z-index:-1; opacity:.5; }
+.story-body { font-family:‘Playfair Display’,serif; font-size:1.1rem; line-height:1.82; color:rgba(5,13,31,.72); margin-bottom:50px; }
+.story-body p+p { margin-top:20px; }
+.pull-quote { border-left:3px solid var(–accent); padding-left:26px; margin:32px 0; font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.3rem; color:var(–accent); line-height:1.55; }
+
+/* COLLAB */
+.collab { position:relative; height:580px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.collab-bg { position:absolute; inset:0; }
+.collab-bg img { width:100%; height:100%; object-fit:cover; filter:brightness(.25) saturate(.5); display:block; }
+.collab-bg::after { content:’’; position:absolute; inset:0; background:rgba(11,31,74,.55); }
+.collab-inner { position:relative; z-index:2; text-align:center; padding:60px; max-width:800px; }
+.collab-inner .s-label { text-align:center; margin-bottom:18px; }
+.collab-inner .s-title { color:var(–white); font-size:clamp(3.5rem,7vw,7.5rem); }
+.collab-inner p { font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.2rem; color:rgba(200,216,255,.75); margin:22px auto 44px; max-width:480px; }
+
+/* TESTI */
+.testi { padding:110px 72px; background:var(–navy); text-align:center; }
+.testi .s-title { color:var(–white); margin-bottom:72px; }
+.tgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.tcard { background:var(–blue); padding:52px 44px; text-align:left; border-bottom:2px solid transparent; transition:border-color .3s, background .3s; }
+.tcard:hover { border-bottom-color:var(–accent); background:var(–mid-blue); }
+.tstars { color:var(–accent); font-size:.8rem; letter-spacing:4px; margin-bottom:22px; }
+.tbody { font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.08rem; line-height:1.72; color:var(–light); margin-bottom:30px; }
+.tauthor { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.2em; color:var(–accent); text-transform:uppercase; }
+.tloc { font-family:‘DM Mono’,monospace; font-size:.55rem; color:var(–muted); display:block; margin-top:4px; }
+
+/* INSTAGRAM */
+.instagram { padding:110px 72px; background:var(–white); }
+.insta-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:50px; }
+.igrid { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; }
+.iitem { position:relative; overflow:hidden; cursor:pointer; }
+.iitem img { width:100%; aspect-ratio:1; object-fit:cover; display:block; filter:brightness(.82); transition:transform .5s, filter .4s; }
+.iitem:hover img { transform:scale(1.08); filter:brightness(.95); }
+.iover { position:absolute; inset:0; background:rgba(26,94,255,.2); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .35s; }
+.iitem:hover .iover { opacity:1; }
+.iplus { width:40px; height:40px; border:1.5px solid var(–white); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(–white); font-size:1.4rem; }
+
+/* NEWSLETTER */
+.newsletter { padding:110px 72px; background:var(–navy); display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center; border-top:1px solid rgba(26,94,255,.2); }
+.nl-left .s-title { color:var(–white); }
+.nl-sub { font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.05rem; color:var(–muted); line-height:1.7; margin-top:22px; }
+.nform { display:flex; flex-direction:column; gap:16px; }
+.nform input { background:rgba(255,255,255,.05); border:1px solid rgba(26,94,255,.35); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.68rem; letter-spacing:.1em; padding:18px 24px; outline:none; transition:border-color .3s; }
+.nform input::placeholder { color:var(–muted); }
+.nform input:focus { border-color:var(–accent); }
+.btn-white { background:var(–white); color:var(–navy); font-family:‘DM Mono’,monospace; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; border:none; padding:18px 40px; cursor:pointer; align-self:flex-start; transition:background .3s; }
+.btn-white:hover { background:var(–light); }
+.nl-note { font-family:‘DM Mono’,monospace; font-size:.5rem; letter-spacing:.1em; color:var(–muted); margin-top:8px; }
+
+/* FOOTER */
+footer { background:var(–blue); padding:90px 72px 44px; border-top:1px solid rgba(26,94,255,.3); }
+.foot-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; padding-bottom:64px; border-bottom:1px solid rgba(26,94,255,.2); }
+.foot-logo { font-family:‘Bebas Neue’,sans-serif; font-size:2.6rem; letter-spacing:.35em; color:var(–white); text-decoration:none; display:block; margin-bottom:20px; }
+.foot-logo span { color:var(–accent); }
+.foot-desc { font-family:‘Playfair Display’,serif; font-style:italic; font-size:.95rem; color:var(–muted); line-height:1.7; max-width:280px; }
+.foot-social { display:flex; gap:12px; margin-top:30px; }
+.fsoc { width:38px; height:38px; border:1px solid rgba(26,94,255,.4); display:flex; align-items:center; justify-content:center; font-family:‘DM Mono’,monospace; font-size:.5rem; color:var(–muted); text-decoration:none; text-transform:uppercase; letter-spacing:.05em; transition:border-color .3s, color .3s; }
+.fsoc:hover { border-color:var(–accent); color:var(–accent); }
+.foot-col h4 { font-family:‘DM Mono’,monospace; font-size:.6rem; letter-spacing:.25em; color:var(–accent); text-transform:uppercase; margin-bottom:24px; }
+.foot-col ul { list-style:none; }
+.foot-col ul li { margin-bottom:12px; }
+.foot-col ul li a { font-family:‘Playfair Display’,serif; font-size:.95rem; color:var(–muted); text-decoration:none; transition:color .3s; }
+.foot-col ul li a:hover { color:var(–white); }
+.foot-bottom { padding-top:30px; display:flex; align-items:center; justify-content:space-between; }
+.foot-bottom p { font-family:‘DM Mono’,monospace; font-size:.55rem; letter-spacing:.1em; color:rgba(122,154,200,.4); }
+.fbot-links { display:flex; gap:28px; }
+.fbot-links a { font-family:‘DM Mono’,monospace; font-size:.55rem; letter-spacing:.1em; color:rgba(122,154,200,.4); text-decoration:none; transition:color .3s; }
+.fbot-links a:hover { color:var(–accent); }
+
+/* CART */
+.cart-back { position:fixed; inset:0; background:rgba(5,13,31,.75); z-index:1999; opacity:0; pointer-events:none; transition:opacity .4s; }
+.cart-back.open { opacity:1; pointer-events:all; }
+.cart-side { position:fixed; top:0; right:-440px; width:440px; height:100vh; background:var(–navy); border-left:1px solid rgba(26,94,255,.25); z-index:2000; display:flex; flex-direction:column; transition:right .5s cubic-bezier(.77,0,.175,1); }
+.cart-side.open { right:0; }
+.chead { display:flex; align-items:center; justify-content:space-between; padding:28px 34px; border-bottom:1px solid rgba(26,94,255,.15); }
+.chead h3 { font-family:‘Bebas Neue’,sans-serif; font-size:1.6rem; letter-spacing:.08em; color:var(–white); }
+.cclose { background:none; border:none; color:var(–white); font-size:1.2rem; cursor:pointer; opacity:.6; transition:opacity .3s; }
+.cclose:hover { opacity:1; }
+.citems { flex:1; overflow-y:auto; padding:26px 34px; }
+.citem { display:grid; grid-template-columns:80px 1fr auto; gap:16px; padding:20px 0; border-bottom:1px solid rgba(26,94,255,.12); align-items:center; }
+.citem-img { width:80px; height:100px; background:var(–blue); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.citem-name { font-family:‘Playfair Display’,serif; font-size:1rem; color:var(–white); margin-bottom:5px; }
+.citem-meta { font-family:‘DM Mono’,monospace; font-size:.55rem; color:var(–muted); letter-spacing:.1em; }
+.citem-price { font-family:‘Bebas Neue’,sans-serif; font-size:1.4rem; color:var(–accent); }
+.cremove { background:none; border:none; color:var(–muted); cursor:pointer; font-family:‘DM Mono’,monospace; font-size:.55rem; display:block; margin-top:8px; transition:color .3s; }
+.cremove:hover { color:var(–accent); }
+.cfooter { padding:24px 34px; border-top:1px solid rgba(26,94,255,.15); }
+.ctotal { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+.ctotal span { font-family:‘DM Mono’,monospace; font-size:.65rem; letter-spacing:.2em; color:var(–muted); text-transform:uppercase; }
+.ctotal strong { font-family:‘Bebas Neue’,sans-serif; font-size:2.2rem; color:var(–accent); }
+.cbtn { width:100%; background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; border:none; padding:18px; cursor:pointer; transition:background .3s; }
+.cbtn:hover { background:var(–sky); }
+.cempty { text-align:center; padding:60px 32px; color:var(–muted); font-family:‘Playfair Display’,serif; font-style:italic; font-size:1.1rem; }
+
+/* MOBILE MENU */
+.mob-menu { position:fixed; top:0; left:-100%; width:85%; max-width:360px; height:100vh; background:var(–navy); border-right:1px solid rgba(26,94,255,.2); z-index:2000; transition:left .5s cubic-bezier(.77,0,.175,1); padding:80px 44px 44px; display:flex; flex-direction:column; }
+.mob-menu.open { left:0; }
+.mob-close { position:absolute; top:24px; right:24px; background:none; border:none; color:var(–white); font-size:1.3rem; cursor:pointer; }
+.mob-links { list-style:none; flex:1; }
+.mob-links li { padding:20px 0; border-bottom:1px solid rgba(26,94,255,.1); }
+.mob-links a { font-family:‘Bebas Neue’,sans-serif; font-size:2.2rem; letter-spacing:.04em; color:var(–white); text-decoration:none; transition:color .3s; }
+.mob-links a:hover { color:var(–accent); }
+
+/* NOTIFICATION */
+.notif { position:fixed; bottom:32px; right:32px; background:var(–accent); color:var(–white); font-family:‘DM Mono’,monospace; font-size:.62rem; letter-spacing:.15em; padding:16px 28px; z-index:3000; transform:translateY(100px); opacity:0; transition:all .4s cubic-bezier(.77,0,.175,1); pointer-events:none; }
+.notif.show { transform:translateY(0); opacity:1; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(38px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:.1s; } .d2 { transition-delay:.2s; } .d3 { transition-delay:.3s; }
+
+/* RESPONSIVE */
+@media(max-width:1200px) {
+nav, nav.scrolled { padding:22px 40px; }
+.hero-left { padding:80px 50px 80px 40px; }
+.drop-left { padding:80px 50px 80px 40px; }
+.collections, .lookbook, .story, .testi, .instagram, .newsletter, footer { padding-left:40px; padding-right:40px; }
+.foot-grid { gap:40px; }
+.pgrid { grid-template-columns:repeat(3,1fr); }
+.pcard.featured { grid-row:span 1; }
+.pcard.featured .pimg { min-height:auto; }
+}
+@media(max-width:900px) {
+.hero { grid-template-columns:1fr; }
+.hero-right { height:55vh; }
+.hero-left { padding:80px 32px 60px; }
+.drop { grid-template-columns:1fr; }
+.drop-right { min-height:360px; }
+.editorial { grid-template-columns:1fr; }
+.ed { height:60vh; }
+.story { grid-template-columns:1fr; gap:60px; }
+.tgrid { grid-template-columns:1fr; }
+.igrid { grid-template-columns:repeat(3,1fr); }
+.newsletter { grid-template-columns:1fr; gap:52px; }
+.foot-grid { grid-template-columns:1fr 1fr; }
+.pgrid { grid-template-columns:repeat(2,1fr); }
+.stats-bar { grid-template-columns:repeat(2,1fr); }
+.stat { border-right:none; border-bottom:1px solid rgba(26,94,255,.15); }
+}
+@media(max-width:640px) {
+nav, nav.scrolled { padding:18px 22px; }
+.nav-links { display:none; }
+.hamburger { display:flex; }
+.hero-left { padding:60px 22px; }
+.collections, .lookbook, .story, .testi, .instagram, .newsletter, footer { padding:60px 22px; }
+.drop-left { padding:60px 22px; }
+.pgrid { grid-template-columns:1fr 1fr; gap:2px; }
+.igrid { grid-template-columns:repeat(2,1fr); }
+.foot-grid { grid-template-columns:1fr; }
+.foot-bottom { flex-direction:column; gap:16px; text-align:center; }
+.cart-side { width:100%; right:-100%; }
+.coll-header { flex-direction:column; align-items:flex-start; gap:18px; }
+.insta-head { flex-direction:column; align-items:flex-start; gap:18px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-logo">FLY<span>.</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cring"></div>
+<div class="notif" id="notif">Added to bag ✓</div>
+<div class="cart-back" id="cback" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+
+<div class="cart-side" id="cside">
+  <div class="chead">
+    <h3>YOUR BAG</h3>
+    <button class="cclose" onclick="closeCart()">✕</button>
+  </div>
+  <div class="citems" id="citems">
+    <div class="cempty">Your bag is empty.<br>Fill it with fire.</div>
+  </div>
+  <div class="cfooter" id="cfooter" style="display:none">
+    <div class="ctotal"><span>Total</span><strong id="ctotalAmt">₦0</strong></div>
+    <button class="cbtn">Checkout →</button>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <ul class="mob-links">
+    <li><a href="#collections" onclick="closeMob()">Collections</a></li>
+    <li><a href="#lookbook" onclick="closeMob()">Lookbook</a></li>
+    <li><a href="#drops" onclick="closeMob()">Drops</a></li>
+    <li><a href="#about" onclick="closeMob()">About</a></li>
+    <li><a href="#contact" onclick="closeMob()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- NAV -->
+
+<nav id="nav">
+  <a href="#" class="nav-logo">FLY<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#drops">Drops</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-cart" onclick="openCart()">BAG <div class="cart-count" id="ccount">0</div></div>
+    <div class="hamburger" onclick="openMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+
+<div style="padding-top:76px">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">New Drop — Night Eko Collection SS2025</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">Free Delivery Above ₦50,000</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">Lagos — London — New York</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">Wear the Night</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">New Drop — Night Eko Collection SS2025</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">Free Delivery Above ₦50,000</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">Lagos — London — New York</span>
+      <span class="ticker-item">✦</span>
+      <span class="ticker-item">Wear the Night</span>
+      <span class="ticker-item">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">SS2025 — Night Eko Collection</p>
+    <h1 class="hero-title">DRESS<br>LIKE<br>YOU OWN<br>THE <span class="blue">NIGHT.</span></h1>
+    <p class="hero-desc">Lagos-born luxury streetwear. Built for the night, worn with total intention.</p>
+    <div class="hero-ctas">
+      <a href="#collections" class="btn-blue">Shop Now</a>
+      <a href="#lookbook" class="btn-outline">View Lookbook</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- ★ REPLACE src WITH YOUR HERO IMAGE ★ -->
+    <img src="image/PHOTO-2026-04-13-11-11-47.jpg" alt="Fly Fashion — Wear the Night">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge">New Season</div>
+    <div class="hero-num">01</div>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats-bar">
+  <div class="stat reveal"><span class="stat-num">5K+</span><span class="stat-label">Orders Delivered</span></div>
+  <div class="stat reveal d1"><span class="stat-num">100%</span><span class="stat-label">Made in Nigeria</span></div>
+  <div class="stat reveal d2"><span class="stat-num">3</span><span class="stat-label">Cities. One Identity.</span></div>
+  <div class="stat reveal d3"><span class="stat-num">∞</span><span class="stat-label">Nights Owned</span></div>
+</div>
+
+<!-- DROP -->
+
+<section class="drop" id="drops">
+  <div class="drop-left">
+    <span class="s-label">Upcoming Drop</span>
+    <h2 class="s-title white">NIGHT EKO<br><span class="blue">VOL. II</span></h2>
+    <p class="drop-desc">The streets of Lagos inspired this. The nights forged it. Dropping in limited quantities — no restock, no excuses.</p>
+    <div class="countdown">
+      <div class="cd-unit"><span class="cd-num" id="cdd">00</span><span class="cd-lab">Days</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cdh">00</span><span class="cd-lab">Hours</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cdm">00</span><span class="cd-lab">Mins</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cds">00</span><span class="cd-lab">Secs</span></div>
+    </div>
+    <a href="#" class="btn-blue">Notify Me</a>
+  </div>
+  <div class="drop-right reveal">
+    <div class="drop-tag">Limited Edition</div>
+    <!-- ★ REPLACE src WITH YOUR DROP IMAGE ★ -->
+    <img src="image/PHOTO-2026-04-13-11-11-47.jpg" alt="Night Eko Vol II">
+    <div class="drop-overlay"></div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+
+<section class="collections" id="collections">
+  <div class="coll-header">
+    <div>
+      <span class="s-label">SS2025</span>
+      <h2 class="s-title">THE<br>COLLECTION</h2>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="filters">
+    <button class="ftab active" onclick="filter('all',this)">All</button>
+    <button class="ftab" onclick="filter('tees',this)">Tees</button>
+    <button class="ftab" onclick="filter('hoodies',this)">Hoodies</button>
+    <button class="ftab" onclick="filter('tracksuits',this)">Tracksuits</button>
+    <button class="ftab" onclick="filter('accessories',this)">Accessories</button>
+  </div>
+  <div class="pgrid" id="pgrid">
+
+```
+<div class="pcard featured" data-cat="hoodies">
+  <div class="pbadge">New</div>
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-1.jpg" alt="Night Eko Oversized Hoodie">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Night Eko Oversized Hoodie','₦45,000',45000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Hoodies</span>
+    <span class="pname">Night Eko Oversized Hoodie</span>
+    <span class="pprice">₦45,000</span>
+    <button class="atc" onclick="addCart('Night Eko Oversized Hoodie','₦45,000',45000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="tees">
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-2.jpg" alt="Lagos After Dark Tee">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Lagos After Dark Tee','₦18,000',18000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Tees</span>
+    <span class="pname">Lagos After Dark Tee</span>
+    <span class="pprice">₦18,000</span>
+    <button class="atc" onclick="addCart('Lagos After Dark Tee','₦18,000',18000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="tracksuits">
+  <div class="pbadge outline">Ltd.</div>
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-3.jpg" alt="Blue District Tracksuit">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Blue District Tracksuit','₦85,000',85000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Tracksuits</span>
+    <span class="pname">Blue District Tracksuit</span>
+    <span class="pprice">₦85,000</span>
+    <button class="atc" onclick="addCart('Blue District Tracksuit','₦85,000',85000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="tees">
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-4.jpg" alt="Eko Bridge Graphic Tee">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Eko Bridge Graphic Tee','₦22,000',22000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Tees</span>
+    <span class="pname">Eko Bridge Graphic Tee</span>
+    <span class="pprice">₦22,000</span>
+    <button class="atc" onclick="addCart('Eko Bridge Graphic Tee','₦22,000',22000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="hoodies">
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-5.jpg" alt="Fly Script Zip Hoodie">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Fly Script Zip Hoodie','₦38,000',38000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Hoodies</span>
+    <span class="pname">Fly Script Zip Hoodie</span>
+    <span class="pprice">₦38,000</span>
+    <button class="atc" onclick="addCart('Fly Script Zip Hoodie','₦38,000',38000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="accessories">
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-6.jpg" alt="Night Beanie Blue Ed.">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Night Beanie Blue Ed.','₦12,000',12000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Accessories</span>
+    <span class="pname">Night Beanie — Blue Ed.</span>
+    <span class="pprice">₦12,000</span>
+    <button class="atc" onclick="addCart('Night Beanie Blue Ed.','₦12,000',12000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="tracksuits">
+  <div class="pbadge">Hot</div>
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-7.jpg" alt="Lekki Night Tracksuit">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Lekki Night Tracksuit','₦72,000',72000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Tracksuits</span>
+    <span class="pname">Lekki Night Tracksuit</span>
+    <span class="pprice">₦72,000</span>
+    <button class="atc" onclick="addCart('Lekki Night Tracksuit','₦72,000',72000)">Add to Bag</button>
+  </div>
+</div>
+
+<div class="pcard" data-cat="tees">
+  <div class="pimg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-product-8.jpg" alt="Fly Wordmark Tee">
+    <div class="poverly"><button class="quick-add" onclick="addCart('Fly Wordmark Tee','₦20,000',20000)">Quick Add</button></div>
+  </div>
+  <div class="pinfo">
+    <span class="pcat">Tees</span>
+    <span class="pname">Fly Wordmark Tee</span>
+    <span class="pprice">₦20,000</span>
+    <button class="atc" onclick="addCart('Fly Wordmark Tee','₦20,000',20000)">Add to Bag</button>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+
+<section class="editorial">
+  <div class="ed">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-editorial-1.jpg" alt="Streets of Eko">
+    <div class="ed-over">
+      <p class="ed-tag">Editorial</p>
+      <h3 class="ed-title">STREETS<br>OF EKO</h3>
+      <p class="ed-sub">Where fashion meets the Lagos night</p>
+    </div>
+  </div>
+  <div class="ed center">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-editorial-2.jpg" alt="We Are the Night">
+    <div class="ed-over">
+      <p class="ed-tag">SS2025</p>
+      <h3 class="ed-title">WE ARE<br>THE NIGHT</h3>
+      <p class="ed-sub">A story told in fabric and light</p>
+      <a href="#" class="btn-blue" style="margin-top:28px;font-size:.6rem">Explore the Story</a>
+    </div>
+  </div>
+  <div class="ed">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-editorial-3.jpg" alt="Naija Made">
+    <div class="ed-over">
+      <p class="ed-tag">Culture</p>
+      <h3 class="ed-title">NAIJA<br>MADE</h3>
+      <p class="ed-sub">Born in Lagos. Worn everywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+
+<section class="lookbook" id="lookbook">
+  <div class="lb-header">
+    <span class="s-label reveal">Lookbook</span>
+    <h2 class="s-title reveal d1">NIGHT<br>SESSION</h2>
+  </div>
+  <div class="lb-scroll" id="lbscroll">
+    <!-- ★ REPLACE ALL LOOKBOOK IMAGES ★ -->
+    <div class="lb-item"><img src="your-lookbook-1.jpg" alt="Look 01"><div class="lb-label">Look 01 — Blue Standard</div><div class="lb-num">01/06</div></div>
+    <div class="lb-item"><img src="your-lookbook-2.jpg" alt="Look 02"><div class="lb-label">Look 02 — After Midnight</div><div class="lb-num">02/06</div></div>
+    <div class="lb-item"><img src="your-lookbook-3.jpg" alt="Look 03"><div class="lb-label">Look 03 — Street Oracle</div><div class="lb-num">03/06</div></div>
+    <div class="lb-item"><img src="your-lookbook-4.jpg" alt="Look 04"><div class="lb-label">Look 04 — Eko Energy</div><div class="lb-num">04/06</div></div>
+    <div class="lb-item"><img src="your-lookbook-5.jpg" alt="Look 05"><div class="lb-label">Look 05 — Night Run</div><div class="lb-num">05/06</div></div>
+    <div class="lb-item"><img src="your-lookbook-6.jpg" alt="Look 06"><div class="lb-label">Look 06 — Fly State</div><div class="lb-num">06/06</div></div>
+  </div>
+</section>
+
+<!-- STORY -->
+
+<section class="story" id="about">
+  <div class="story-img-wrap reveal">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-about-image.jpg" alt="Fly Fashion Story">
+  </div>
+  <div>
+    <span class="s-label reveal">Our Story</span>
+    <h2 class="s-title reveal d1">BORN IN<br><span class="blue">THE DARK</span></h2>
+    <div class="story-body reveal d2">
+      <p>Fly Fashion didn't start in a boardroom. It started at 2AM on the streets of Lagos — in the clubs, the smoke, the lights, the chaos, the beauty of it all.</p>
+      <div class="pull-quote">"We don't just make clothes. We make the armor Lagos wears when it conquers the night."</div>
+      <p>Every piece is designed for those who move through the world with intention. Fly Fashion is Lagos at its finest — raw, refined, and unapologetically Nigerian.</p>
+    </div>
+    <a href="#" class="btn-blue reveal d3">Read Our Story</a>
+  </div>
+</section>
+
+<!-- COLLAB -->
+
+<section class="collab">
+  <div class="collab-bg">
+    <!-- ★ REPLACE src ★ -->
+    <img src="your-collab-image.jpg" alt="Collab">
+  </div>
+  <div class="collab-inner">
+    <span class="s-label">Exclusive Collaboration</span>
+    <h2 class="s-title white">FLY × <span class="blue">LAGOS</span></h2>
+    <p>The ultimate night — a limited collab for those who run the city.</p>
+    <a href="#" class="btn-blue">Shop the Collab</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testi">
+  <span class="s-label reveal">Reviews</span>
+  <h2 class="s-title white reveal d1">WHAT THE <span class="blue">NIGHT</span> SAYS</h2>
+  <br><br>
+  <div class="tgrid">
+    <div class="tcard reveal">
+      <div class="tstars">★★★★★</div>
+      <p class="tbody">"I wore the Night Eko Hoodie to Quilox and every person in the building wanted to know where I got it. Fly Fashion hits different."</p>
+      <span class="tauthor">Tunde Adebayo</span>
+      <span class="tloc">Victoria Island, Lagos</span>
+    </div>
+    <div class="tcard reveal d1">
+      <div class="tstars">★★★★★</div>
+      <p class="tbody">"Finally a Nigerian brand that moves at the same level as Off-White and Palm Angels. Quality is insane. I'm hooked for life."</p>
+      <span class="tauthor">Chidera Okonkwo</span>
+      <span class="tloc">Lekki Phase 1</span>
+    </div>
+    <div class="tcard reveal d2">
+      <div class="tstars">★★★★★</div>
+      <p class="tbody">"The Blue District Tracksuit is pure art. Shipped fast, fit perfectly, quality you can feel the moment you touch it."</p>
+      <span class="tauthor">Kemi Afolabi</span>
+      <span class="tloc">Surulere, Lagos</span>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+
+<section class="instagram">
+  <div class="insta-head">
+    <div>
+      <span class="s-label">Follow the Movement</span>
+      <h2 class="s-title" style="font-size:3rem">@FLYFASHIONNG</h2>
+    </div>
+    <a href="#" class="view-all">Follow Us →</a>
+  </div>
+  <div class="igrid">
+    <!-- ★ REPLACE ALL INSTAGRAM IMAGES ★ -->
+    <div class="iitem"><img src="your-insta-1.jpg" alt=""><div class="iover"><div class="iplus">+</div></div></div>
+    <div class="iitem"><img src="your-insta-2.jpg" alt=""><div class="iover"><div class="iplus">+</div></div></div>
+    <div class="iitem"><img src="your-insta-3.jpg" alt=""><div class="iover"><div class="iplus">+</div></div></div>
+    <div class="iitem"><img src="your-insta-4.jpg" alt=""><div class="iover"><div class="iplus">+</div></div></div>
+    <div class="iitem"><img src="your-insta-5.jpg" alt=""><div class="iover"><div class="iplus">+</div></div></div>
+    <div class="iitem"><img src="your-insta-6.jpg" alt=""><div class="iover"><div class="iplus">+</div></div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter" id="contact">
+  <div class="nl-left">
+    <span class="s-label">Stay in the Loop</span>
+    <h2 class="s-title white">FIRST TO<br><span class="blue">THE DROP.</span></h2>
+    <p class="nl-sub">Join the inner circle. Be first to know about new collections, exclusive drops, and Lagos events.</p>
+  </div>
+  <div class="nform">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email Address">
+    <button class="btn-white">Join the Night →</button>
+    <p class="nl-note">No spam. Ever. Just fire drops.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a href="#" class="foot-logo">FLY<span>.</span></a>
+      <p class="foot-desc">Lagos-born luxury streetwear. Designed for those who own the night. Built for the bold, the free, and the fly.</p>
+      <div class="foot-social">
+        <a href="#" class="fsoc">IG</a>
+        <a href="#" class="fsoc">TW</a>
+        <a href="#" class="fsoc">TK</a>
+        <a href="#" class="fsoc">YT</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Tees</a></li>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Tracksuits</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Lookbook</a></li>
+        <li><a href="#">Collabs</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Stockists</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 Fly Fashion. All Rights Reserved. Lagos, Nigeria.</p>
+    <div class="fbot-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* LOADER */
+  window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1900));
+
+  /* CURSOR */
+  const cur = document.getElementById('cursor'), crng = document.getElementById('cring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+  (function animC(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; crng.style.left=rx+'px'; crng.style.top=ry+'px'; requestAnimationFrame(animC); })();
+  document.querySelectorAll('a,button,.pcard').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.width='18px'; cur.style.height='18px'; crng.style.width='58px'; crng.style.height='58px'; });
+    el.addEventListener('mouseleave', () => { cur.style.width='10px'; cur.style.height='10px'; crng.style.width='38px'; crng.style.height='38px'; });
+  });
+
+  /* NAV */
+  window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 60));
+
+  /* CART */
+  let bag = [];
+  function addCart(name, price, amt) {
+    const ex = bag.find(i => i.name === name);
+    ex ? ex.qty++ : bag.push({name, price, amt, qty:1});
+    renderCart(); showNotif('Added to bag ✓'); openCart();
+  }
+  function removeBag(name) { bag = bag.filter(i => i.name !== name); renderCart(); }
+  function renderCart() {
+    document.getElementById('ccount').textContent = bag.reduce((s,i)=>s+i.qty,0);
+    const el = document.getElementById('citems'), ft = document.getElementById('cfooter');
+    if (!bag.length) { el.innerHTML = '<div class="cempty">Your bag is empty.<br>Fill it with fire.</div>'; ft.style.display='none'; return; }
+    el.innerHTML = bag.map(i => `<div class="citem"><div class="citem-img"><span style="font-family:'Bebas Neue',sans-serif;color:var(--accent);font-size:1.1rem">FLY</span></div><div><div class="citem-name">${i.name}</div><div class="citem-meta">QTY: ${i.qty}</div><button class="cremove" onclick="removeBag('${i.name}')">Remove</button></div><div class="citem-price">${i.price}</div></div>`).join('');
+    document.getElementById('ctotalAmt').textContent = '₦' + bag.reduce((s,i)=>s+(i.amt*i.qty),0).toLocaleString();
+    ft.style.display = 'block';
+  }
+  function openCart() { document.getElementById('cside').classList.add('open'); document.getElementById('cback').classList.add('open'); }
+  function closeCart() { document.getElementById('cside').classList.remove('open'); document.getElementById('cback').classList.remove('open'); }
+
+  /* NOTIF */
+  function showNotif(m) { const n=document.getElementById('notif'); n.textContent=m; n.classList.add('show'); setTimeout(()=>n.classList.remove('show'),2600); }
+
+  /* MOBILE MENU */
+  function openMob() { document.getElementById('mobMenu').classList.add('open'); }
+  function closeMob() { document.getElementById('mobMenu').classList.remove('open'); }
+
+  /* FILTER */
+  function filter(cat, btn) {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pcard').forEach(c => {
+      const show = cat==='all' || c.dataset.cat===cat;
+      c.style.transition = 'opacity .35s';
+      if (show) { c.style.display=''; setTimeout(()=>c.style.opacity='1',10); }
+      else { c.style.opacity='0'; setTimeout(()=>c.style.display='none',340); }
+    });
+  }
+
+  /* COUNTDOWN */
+  const dropD = new Date(); dropD.setDate(dropD.getDate()+14); dropD.setHours(20,0,0,0);
+  function tick() {
+    const diff = dropD - new Date(); if(diff<=0) return;
+    document.getElementById('cdd').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+    document.getElementById('cdh').textContent = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+    document.getElementById('cdm').textContent = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    document.getElementById('cds').textContent = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* SCROLL REVEAL */
+  const obs = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('vis')), {threshold:.1});
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  /* LOOKBOOK DRAG */
+  const lbs = document.getElementById('lbscroll');
+  let dragging=false, startX, scrollLeft;
+  lbs.addEventListener('mousedown', e => { dragging=true; startX=e.pageX-lbs.offsetLeft; scrollLeft=lbs.scrollLeft; lbs.style.cursor='grabbing'; });
+  lbs.addEventListener('mouseleave', () => { dragging=false; lbs.style.cursor='grab'; });
+  lbs.addEventListener('mouseup', () => { dragging=false; lbs.style.cursor='grab'; });
+  lbs.addEventListener('mousemove', e => { if(!dragging)return; e.preventDefault(); lbs.scrollLeft = scrollLeft-(e.pageX-lbs.offsetLeft-startX)*1.2; });
+</script>
+
+</body>
+</html>

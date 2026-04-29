@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fly Fashion – Dress Like You Own the Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --black:#0a0a0a;
+    --white:#f5f2ec;
+    --gold:#4e6ce2;
+    --gold-light:#0e0bd2;
+    --mid:#1a1a1a;
+    --grey:#888;
+    --border:#2a2a2a;
+    --card-bg:#111;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;cursor:none;overflow-x:hidden;}
+
+  /* CURSOR */
+  #cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .1s;}
+  #cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .18s ease;}
+  body:hover #cursor{opacity:1;}
+
+  /* ANNOUNCEMENT BAR */
+  .announcement{background:var(--gold);color:var(--black);text-align:center;padding:10px 20px;font-size:13px;font-weight:700;letter-spacing:.08em;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;}
+  .announcement strong{font-weight:900;}
+
+  /* TOP CONTACT BAR */
+  .top-bar{background:var(--mid);display:flex;justify-content:space-between;align-items:center;padding:8px 40px;font-size:12px;color:var(--grey);border-bottom:1px solid var(--border);}
+  .top-bar a{color:var(--grey);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  .top-bar a:hover{color:var(--gold);}
+  .top-bar .socials{display:flex;gap:14px;}
+  .top-bar .socials a{font-size:13px;}
+
+  /* NAVBAR */
+  nav{background:var(--black);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;height:72px;}
+  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.12em;color:var(--white);text-decoration:none;}
+  .nav-logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;position:relative;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .25s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-right{display:flex;align-items:center;gap:20px;}
+  .nav-right button{background:none;border:none;color:var(--white);cursor:none;font-size:18px;transition:color .2s;}
+  .nav-right button:hover{color:var(--gold);}
+  .cart-btn{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;position:relative;}
+  .cart-count{background:var(--gold);color:var(--black);border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px;}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--white);}
+
+  /* SEARCH OVERLAY */
+  .search-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:2000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px;}
+  .search-overlay.active{display:flex;}
+  .search-overlay input{width:min(600px,90vw);background:none;border:none;border-bottom:2px solid var(--gold);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.1em;text-align:center;outline:none;padding:10px 0;}
+  .search-overlay input::placeholder{color:var(--border);}
+  .search-close{color:var(--grey);font-size:30px;cursor:none;background:none;border:none;position:absolute;top:30px;right:40px;}
+  .search-hint{color:var(--grey);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;}
+
+  /* HERO */
+  .hero{position:relative;height:90vh;min-height:540px;display:flex;align-items:center;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a1208 40%,#0f0c00 70%,#0a0a0a 100%);}
+  .hero-flares{position:absolute;inset:0;pointer-events:none;}
+  .flare{position:absolute;border-radius:50%;filter:blur(80px);animation:pulse 6s ease-in-out infinite alternate;}
+  .flare1{width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.18),transparent 70%);top:-100px;right:-100px;animation-delay:0s;}
+  .flare2{width:300px;height:300px;background:radial-gradient(circle,rgba(201,168,76,.1),transparent 70%);bottom:20%;left:10%;animation-delay:2s;}
+  .flare3{width:200px;height:200px;background:radial-gradient(circle,rgba(255,200,60,.12),transparent 70%);top:30%;left:40%;animation-delay:4s;}
+  @keyframes pulse{from{opacity:.6;transform:scale(1);}to{opacity:1;transform:scale(1.15);}}
+  .hero-content{position:relative;z-index:2;padding:0 40px;max-width:700px;}
+  .hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,9vw,130px);line-height:.92;color:var(--white);margin-bottom:24px;}
+  .hero-title em{color:var(--gold);font-style:normal;}
+  .hero-sub{font-size:16px;color:rgba(245,242,236,.65);max-width:420px;line-height:1.6;margin-bottom:40px;font-weight:300;}
+  .hero-cta{display:inline-flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--black);padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .15s;}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--white);border:1px solid rgba(245,242,236,.35);padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,transform .15s;}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+  .hero-grid{position:absolute;right:0;top:0;width:45%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;opacity:.7;}
+  .hero-grid-cell{background:var(--border);}
+  .hero-grid-cell:nth-child(odd){background:var(--mid);}
+  .hero-scroll-badge{position:absolute;bottom:36px;right:40px;display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase;}
+  .hero-scroll-badge::before{content:'';display:block;width:40px;height:1px;background:var(--grey);}
+
+  /* TRUST BADGES */
+  .trust{background:var(--mid);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:30px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .trust-item{display:flex;align-items:center;gap:14px;justify-content:center;}
+  .trust-icon{font-size:28px;}
+  .trust-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);}
+  .trust-text span{font-size:12px;color:var(--grey);}
+
+  /* SECTION HEADERS */
+  .section-header{text-align:center;margin-bottom:48px;}
+  .section-tag{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:12px;}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,68px);color:var(--white);line-height:1;}
+  .section-sub{font-size:15px;color:var(--grey);max-width:480px;margin:14px auto 0;line-height:1.6;font-weight:300;font-style:italic;}
+
+  /* FEATURED COLLECTION */
+  .featured{padding:80px 40px;}
+  .featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .featured-card{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--mid);}
+  .featured-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%);transition:transform .5s ease,filter .4s;}
+  .featured-card:hover img{transform:scale(1.06);filter:grayscale(0);}
+  .featured-card-label{position:absolute;bottom:0;left:0;right:0;padding:30px 24px 24px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);}
+  .featured-card-label h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.08em;}
+  .featured-card-label p{font-size:12px;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;margin-top:4px;}
+
+  /* CATEGORY BANNERS */
+  .categories{padding:0 40px 80px;display:grid;grid-template-columns:2fr 1fr;gap:4px;}
+  .cat-banner{position:relative;overflow:hidden;}
+  .cat-banner-main{aspect-ratio:16/9;}
+  .cat-banner-stack{display:grid;grid-template-rows:1fr 1fr;gap:4px;}
+  .cat-banner img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .cat-banner:hover img{transform:scale(1.04);}
+  .cat-banner-inner{position:relative;overflow:hidden;}
+  .cat-banner-inner.tall{aspect-ratio:1/1.05;}
+  .cat-banner-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 60%);}
+  .cat-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  .cat-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.06em;}
+  .cat-discount{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--gold);line-height:1;}
+  .cat-sub{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:16px;}
+  .cat-btn{display:inline-block;background:var(--gold);color:var(--black);padding:9px 22px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s;}
+  .cat-btn:hover{background:var(--gold-light);}
+
+  /* NEW ARRIVALS */
+  .arrivals{padding:0 40px 80px;}
+  .arrivals-tabs{display:flex;gap:0;margin-bottom:48px;border-bottom:1px solid var(--border);}
+  .tab-btn{background:none;border:none;color:var(--grey);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;}
+  .tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+  .tab-btn:hover{color:var(--white);}
+  .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .product-card{background:var(--card-bg);position:relative;overflow:hidden;transition:transform .3s;}
+  .product-card:hover{transform:translateY(-4px);}
+  .product-card:hover .product-actions{opacity:1;transform:translateY(0);}
+  .product-img{aspect-ratio:1;overflow:hidden;position:relative;background:var(--mid);}
+  .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .product-card:hover .product-img img{transform:scale(1.05);}
+  .product-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;}
+  .product-badge.sold{background:var(--grey);}
+  .product-actions{position:absolute;bottom:0;left:0;right:0;padding:12px;opacity:0;transform:translateY(100%);transition:all .3s;display:flex;gap:8px;}
+  .product-actions button{flex:1;background:var(--black);color:var(--white);border:1px solid var(--border);padding:10px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:none;transition:background .2s,color .2s;}
+  .product-actions button.primary{background:var(--gold);color:var(--black);border-color:var(--gold);}
+  .product-actions button:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+  .product-info{padding:16px 14px 20px;}
+  .product-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+  .product-price{color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:80px 40px;background:var(--mid);border-top:1px solid var(--border);}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+  .testi-card{background:var(--card-bg);padding:30px;border:1px solid var(--border);position:relative;}
+  .testi-card::before{content:'\201C';font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--gold);opacity:.2;position:absolute;top:10px;left:20px;line-height:1;}
+  .testi-text{font-size:14px;line-height:1.7;color:rgba(245,242,236,.75);margin-bottom:24px;position:relative;z-index:1;}
+  .testi-author{display:flex;align-items:center;gap:14px;}
+  .testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+  .testi-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;}
+  .testi-role{font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+  .stars{color:var(--gold);font-size:12px;margin-bottom:14px;}
+
+  /* NEWSLETTER */
+  .newsletter{padding:80px 40px;text-align:center;background:var(--black);border-top:1px solid var(--border);}
+  .newsletter-box{max-width:540px;margin:0 auto;}
+  .newsletter h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,64px);line-height:1;margin-bottom:12px;}
+  .newsletter h2 em{color:var(--gold);font-style:normal;}
+  .newsletter p{color:var(--grey);font-size:14px;margin-bottom:32px;line-height:1.6;}
+  .newsletter-form{display:flex;gap:0;max-width:460px;margin:0 auto;}
+  .newsletter-form input{flex:1;background:var(--mid);border:1px solid var(--border);border-right:none;color:var(--white);padding:14px 18px;font-family:'Barlow',sans-serif;font-size:14px;outline:none;}
+  .newsletter-form input::placeholder{color:var(--grey);}
+  .newsletter-form button{background:var(--gold);color:var(--black);border:none;padding:14px 28px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:background .2s;}
+  .newsletter-form button:hover{background:var(--gold-light);}
+  .newsletter-note{font-size:11px;color:var(--grey);margin-top:14px;letter-spacing:.05em;}
+
+  /* FOOTER */
+  footer{background:var(--mid);border-top:1px solid var(--border);padding:60px 40px 0;}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--border);}
+  .footer-brand-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.12em;margin-bottom:16px;}
+  .footer-brand-logo span{color:var(--gold);}
+  .footer-brand-desc{font-size:13px;color:var(--grey);line-height:1.7;max-width:260px;margin-bottom:24px;}
+  .footer-payments{display:flex;gap:10px;flex-wrap:wrap;}
+  .pay-badge{background:var(--border);padding:6px 12px;font-size:10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);}
+  .footer-col h4{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--white);margin-bottom:20px;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .footer-col ul li a{color:var(--grey);text-decoration:none;font-size:13px;transition:color .2s;}
+  .footer-col ul li a:hover{color:var(--gold);}
+  .footer-contact-item{display:flex;gap:10px;font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5;}
+  .footer-contact-item svg{flex-shrink:0;margin-top:2px;color:var(--gold);}
+  .footer-bottom{padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-copy{font-size:12px;color:var(--grey);}
+  .footer-socials{display:flex;gap:14px;}
+  .footer-socials a{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--grey);text-decoration:none;font-size:14px;transition:border-color .2s,color .2s;}
+  .footer-socials a:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* CART SIDEBAR */
+  .cart-sidebar{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:var(--mid);border-left:1px solid var(--border);z-index:3000;transition:right .35s ease;display:flex;flex-direction:column;}
+  .cart-sidebar.open{right:0;}
+  .cart-header{padding:24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  .cart-header h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em;}
+  .cart-close{background:none;border:none;color:var(--white);font-size:22px;cursor:none;}
+  .cart-items{flex:1;overflow-y:auto;padding:24px;}
+  .cart-empty{text-align:center;padding:60px 0;color:var(--grey);}
+  .cart-empty-icon{font-size:48px;margin-bottom:16px;}
+  .cart-empty p{font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;}
+  .cart-item{display:flex;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+  .cart-item-img{width:72px;height:72px;object-fit:cover;background:var(--card-bg);}
+  .cart-item-info{flex:1;}
+  .cart-item-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;}
+  .cart-item-price{color:var(--gold);font-size:13px;margin-top:4px;}
+  .cart-item-qty{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .qty-btn{background:var(--border);border:none;color:var(--white);width:24px;height:24px;cursor:none;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .qty-num{font-size:13px;width:20px;text-align:center;}
+  .cart-item-remove{background:none;border:none;color:var(--grey);cursor:none;font-size:16px;align-self:flex-start;}
+  .cart-footer{padding:24px;border-top:1px solid var(--border);}
+  .cart-total{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:.06em;margin-bottom:20px;}
+  .cart-checkout{display:block;width:100%;background:var(--gold);color:var(--black);border:none;padding:16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:background .2s;}
+  .cart-checkout:hover{background:var(--gold-light);}
+
+  /* OVERLAY */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2500;display:none;}
+  .overlay.active{display:block;}
+
+  /* MOBILE NAV */
+  .mobile-nav{position:fixed;top:0;left:-100%;width:280px;height:100vh;background:var(--mid);z-index:4000;transition:left .3s;padding:60px 0 30px;border-right:1px solid var(--border);display:flex;flex-direction:column;}
+  .mobile-nav.open{left:0;}
+  .mobile-nav-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--white);font-size:22px;cursor:none;}
+  .mobile-nav ul{list-style:none;padding:0 24px;display:flex;flex-direction:column;gap:0;}
+  .mobile-nav ul li a{display:block;padding:16px 0;color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border);transition:color .2s;}
+  .mobile-nav ul li a:hover{color:var(--gold);}
+  .mobile-nav-footer{padding:24px;margin-top:auto;}
+  .mobile-nav-footer p{font-size:12px;color:var(--grey);}
+
+  /* RESPONSIVE */
+  @media(max-width:1100px){
+    .products-grid{grid-template-columns:repeat(3,1fr);}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+    .top-bar{padding:8px 20px;}
+    .hero{height:70vh;}
+    .hero-content{padding:0 20px;}
+    .hero-grid{display:none;}
+    .trust{grid-template-columns:1fr;padding:20px;}
+    .featured-grid{grid-template-columns:1fr 1fr;}
+    .featured-grid .featured-card:last-child{grid-column:span 2;}
+    .categories{grid-template-columns:1fr;padding:0 20px 60px;}
+    .cat-banner-main{aspect-ratio:16/7;}
+    .products-grid{grid-template-columns:repeat(2,1fr);}
+    .testimonials-grid{grid-template-columns:1fr 1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;gap:32px;}
+    nav{padding:0 20px;}
+    .featured{padding:60px 20px;}
+    .arrivals{padding:0 20px 60px;}
+    .testimonials{padding:60px 20px;}
+    .newsletter{padding:60px 20px;}
+    footer{padding:40px 20px 0;}
+  }
+  @media(max-width:600px){
+    .featured-grid{grid-template-columns:1fr;}
+    .featured-grid .featured-card:last-child{grid-column:span 1;}
+    .products-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .testimonials-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    .newsletter-form{flex-direction:column;}
+    .newsletter-form input{border-right:1px solid var(--border);border-bottom:none;}
+    .footer-bottom{flex-direction:column;text-align:center;}
+    .hero-title{font-size:clamp(50px,14vw,90px);}
+  }
+  @media(max-width:400px){
+    .products-grid{grid-template-columns:1fr;}
+  }
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--gold);color:var(--black);padding:12px 28px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;z-index:9999;opacity:0;transition:all .3s;white-space:nowrap;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* PLACEHOLDER IMG STYLES */
+  .placeholder-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(201,168,76,.3);}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  Get Up to <strong>30% OFF</strong> Store Wide &nbsp;|&nbsp; Use Code: <strong>FLYNIGHT</strong> &nbsp;|&nbsp; Limited Time Only
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div style="display:flex;gap:24px;">
+    <a href="mailto:flyfashion@gmail.com">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      flyfashion@gmail.com
+    </a>
+    <a href="tel:+2348000000000">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +234 800 000 0000
+    </a>
+  </div>
+  <div class="socials">
+    <a href="#" title="Instagram">IG</a>
+    <a href="#" title="Twitter">TW</a>
+    <a href="#" title="TikTok">TK</a>
+    <a href="#" title="Facebook">FB</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <a href="#" class="nav-logo">FLY <span>FASHION</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <button onclick="toggleSearch()" title="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>₦<span id="cart-total-nav">0.00</span></span>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="toggleSearch()">✕</button>
+  <span class="search-hint">What are you looking for?</span>
+  <input type="text" id="searchInput" placeholder="Search collections…" oninput="handleSearch(this.value)"/>
+  <div id="searchResults" style="color:var(--grey);font-size:13px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-flares">
+    <div class="flare flare1"></div>
+    <div class="flare flare2"></div>
+    <div class="flare flare3"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lagos Nightlife Luxury Streetwear</p>
+    <h1 class="hero-title">The Right<br/>Time<em> The </em><br/>Right Style</h1>
+    <p class="hero-sub">Fly Fashion is more than clothing — it's a movement. Built for the bold, worn by those who own every room they walk into.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">Shop Collections</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll-badge">Scroll to explore</div>
+</section>
+
+<!-- TRUST BADGES -->
+<div class="trust">
+  <div class="trust-item">
+    <div class="trust-icon">🕐</div>
+    <div class="trust-text">
+      <strong>24/7 Online Support</strong>
+      <span>Always here when you need us</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🚚</div>
+    <div class="trust-text">
+      <strong>Free Shipping &amp; Returns</strong>
+      <span>On all orders above ₦50,000</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🔒</div>
+    <div class="trust-text">
+      <strong>Money Back Guarantee</strong>
+      <span>30-day hassle-free returns</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<section class="featured" id="shop">
+  <div class="section-header">
+    <span class="section-tag">Curated Drops</span>
+    <h2 class="section-title">Featured Collection</h2>
+    <p class="section-sub">Every piece tells a story of strength and resilience. Wear your night with pride.</p>
+  </div>
+  <div class="featured-grid">
+    <div class="featured-card">
+      <img src="image/20.jpg" alt="Oversized Tees"/>
+      <div class="featured-card-label">
+        <h3>Oversized Tees</h3>
+        <p>Exclusives — Shop Now</p>
+      </div>
+    </div>
+    <div class="featured-card">
+      <img src="image/19.jpg" alt="Hoodies"/>
+      <div class="featured-card-label">
+        <h3>Night Hoodies</h3>
+        <p>New Season Drop</p>
+      </div>
+    </div>
+    <div class="featured-card">
+      <img src="image/6.jpg" alt="Tracksuits"/>
+      <div class="featured-card-label">
+        <h3>Tracksuits</h3>
+        <p>Lagos Gold Edition</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY BANNERS -->
+<div class="categories">
+  <div class="cat-banner cat-banner-main">
+    <img src="image/32.jpg" alt="Exclusives"/>
+    <div class="cat-banner-content">
+      <p class="cat-tag">Fashion Wears</p>
+      <h3 class="cat-title">EXCLUSIVES</h3>
+      <a href="#shop" class="cat-btn">Shop Now</a>
+    </div>
+  </div>
+  <div class="cat-banner-stack">
+    <div class="cat-banner-inner tall">
+      <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt="Accessories"/>
+      <div class="cat-banner-content">
+        <p class="cat-tag">Fashion Accessories</p>
+        <div class="cat-discount">20% OFF</div>
+        <p class="cat-sub">Footwear &amp; Accessories</p>
+        <a href="#shop" class="cat-btn">Shop Now</a>
+      </div>
+    </div>
+    <div class="cat-banner-inner tall">
+      <img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=600&q=80" alt="Beanies"/>
+      <div class="cat-banner-content">
+        <p class="cat-tag">Headwear</p>
+        <div class="cat-discount">20% OFF</div>
+        <p class="cat-sub">Caps, Beanies &amp; More</p>
+        <a href="#shop" class="cat-btn">Shop Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="arrivals" id="arrivals">
+  <div class="section-header">
+    <span class="section-tag">Just Dropped</span>
+    <h2 class="section-title">New Arrivals</h2>
+  </div>
+  <div class="arrivals-tabs">
+    <button class="tab-btn active" onclick="filterProducts('all',this)">All</button>
+    <button class="tab-btn" onclick="filterProducts('tees',this)">Tees</button>
+    <button class="tab-btn" onclick="filterProducts('hoodies',this)">Hoodies</button>
+    <button class="tab-btn" onclick="filterProducts('accessories',this)">Accessories</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Products injected by JS -->
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="about">
+  <div class="section-header">
+    <span class="section-tag">The Community</span>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-sub">Real feedback from real members of the Fly Fashion movement.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Love the brand's vision and design. The quality is absolutely worth it. Every time I wear Fly Fashion, I get compliments all night long.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Tife A."/>
+        <div>
+          <div class="testi-name">Tife A.</div>
+          <div class="testi-role">Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Dope pieces and solid quality. Fly Fashion is the Lagos nightlife brand I didn't know I needed. The hoodie is unmatched.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=100&q=80" alt="Jamal R."/>
+        <div>
+          <div class="testi-name">Jamal R.</div>
+          <div class="testi-role">Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Fly Fashion is a reflection of our city's energy — not perfect, but real and always growing. I'm proud of what Amos has built and even more excited for what's coming.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Amos"/>
+        <div>
+          <div class="testi-name">Amos O.</div>
+          <div class="testi-role">Founder &amp; CEO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-box">
+    <h2>Sign Up &amp; Get <em>10% Off</em></h2>
+    <p>Join the Fly Fashion movement. Be the first to know about new drops, exclusive offers, and Lagos nightlife collabs.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Enter your email address" required/>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-note">No spam. Unsubscribe anytime. We respect your privacy.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-logo">FLY <span>FASHION</span></div>
+      <p class="footer-brand-desc">Fly Fashion blends Lagos nightlife energy with luxury streetwear, creating pieces that inspire confidence and own every room.</p>
+      <div class="footer-payments">
+        <span class="pay-badge">Visa</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge">Amex</span>
+        <span class="pay-badge">PayPal</span>
+        <span class="pay-badge">Apple Pay</span>
+        <span class="pay-badge">Paystack</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns &amp; Refunds</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Lagos, Nigeria
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +234 800 000 0000
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        flyfashion@gmail.com
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Fly Fashion. All rights reserved. Powered by Fly Fashion Lagos.</p>
+    <div class="footer-socials">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Twitter">𝕏</a>
+      <a href="#" title="Instagram">ig</a>
+      <a href="#" title="TikTok">tk</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍</div>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span>₦<span id="cartFooterTotal">0.00</span></span>
+    </div>
+    <button class="cart-checkout" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+  <ul>
+    <li><a href="#" onclick="toggleMobileNav()">Home</a></li>
+    <li><a href="#shop" onclick="toggleMobileNav()">Shop</a></li>
+    <li><a href="#about" onclick="toggleMobileNav()">About Us</a></li>
+    <li><a href="#contact" onclick="toggleMobileNav()">Contact Us</a></li>
+  </ul>
+  <div class="mobile-nav-footer">
+    <p>flyfashion@gmail.com</p>
+    <p>+234 800 000 0000</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px';
+  ring.style.top = e.clientY + 'px';
+});
+
+// ── PRODUCTS DATA ───────────────────────────────────────
+const products = [
+  { id:1, name:'FLY ARMLESS TEE', price:70000, cat:'tees', badge:'New', img:'image/IMG_0586 4.jpg' },
+  { id:2, name:'NIGHT LIFE INSPIRED TEE', price:50000, cat:'tees', badge:'Sold Out', img:'image/IMG_0555.jpg' },
+  { id:3, name:'FLY TRUCKER CAP', price:35000, cat:'accessories', badge:'', img:'image/PHOTO-2026-04-28-18-36-24.jpg' },
+  { id:4, name:'LAGOS GOLD JORTS', price:80000, cat:'accessories', badge:'New', img:'image/PHOTO-2026-04-28-18-34-44.jpg' },
+  { id:5, name:'FLY RHINESTONE HOODIE', price:100000, cat:'hoodies', badge:'New', img:'image/IMG_0595 4.png' },
+  { id:6, name:'FLY SIGNATURE SOCKS', price:20000, cat:'accessories', badge:'', img:'image/fly socks.png' },
+  { id:7, name:'NIGHT CROP TOP', price:30000, cat:'tees', badge:'Sold Out', img:'image/PHOTO-2026-04-13-11-11-43.jpg' },
+  { id:8, name:'SIGNATURE ROUND NECK', price:60000, cat:'hoodies', badge:'Sold Out', img:'image/PHOTO-2026-04-13-11-11-46 2.jpg' },
+  { id:9, name:'TWO TONE TANK TOP', price:45000, cat:'tees', badge:'In Stock', img:'image/5263235F-142B-471B-A616-54CC984A2689.png' },
+  { id:10, name:'ORIGINAL ROUND NECK', price:50000, cat:'hoodies', badge:'', img:'image/00468B9B-4B11-413B-873A-BC3FDF94CF98 2.jpg' },
+];
+
+
+let cart = [];
+let currentFilter = 'all';
+
+function fmt(n){ return n.toLocaleString('en-NG', {minimumFractionDigits:2}); }
+
+function renderProducts(filter){
+  const grid = document.getElementById('productsGrid');
+  const list = filter === 'all' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = list.map(p=>`
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        ${p.badge ? `<div class="product-badge${p.badge==='Sold Out'?' sold':''}">${p.badge}</div>` : ''}
+        <div class="product-actions">
+          ${p.badge!=='Sold Out'?`<button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>`:''}
+          <button onclick="quickView(${p.id})">View</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">₦${fmt(p.price)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn){
+  currentFilter = cat;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+renderProducts('all');
+
+// ── CART ────────────────────────────────────────────────
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  if(!p || p.badge==='Sold Out') return;
+  const existing = cart.find(x=>x.id===id);
+  if(existing){ existing.qty++; }
+  else { cart.push({...p, qty:1}); }
+  updateCart();
+  showToast(`${p.name} added to cart`);
+  if(!document.getElementById('cartSidebar').classList.contains('open')) toggleCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(x=>x.id!==id);
+  updateCart();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) removeFromCart(id);
+  else updateCart();
+}
+
+function updateCart(){
+  const total = cart.reduce((s,x)=>s+x.price*x.qty, 0);
+  document.getElementById('cart-count').textContent = cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('cart-total-nav').textContent = fmt(total);
+  document.getElementById('cartFooterTotal').textContent = fmt(total);
+  const el = document.getElementById('cartItems');
+  if(cart.length===0){
+    el.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Your cart is empty</p></div>';
+    return;
+  }
+  el.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₦${fmt(item.price)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function toggleCart(){
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('active');
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function checkout(){
+  if(cart.length===0){ showToast('Your cart is empty!'); return; }
+  showToast('Redirecting to checkout…');
+  setTimeout(()=>{ cart=[]; updateCart(); }, 2000);
+}
+
+// ── SEARCH ──────────────────────────────────────────────
+function toggleSearch(){
+  const overlay = document.getElementById('searchOverlay');
+  overlay.classList.toggle('active');
+  if(overlay.classList.contains('active')){ document.getElementById('searchInput').focus(); }
+}
+
+function handleSearch(q){
+  const res = document.getElementById('searchResults');
+  if(!q.trim()){ res.textContent=''; return; }
+  const matches = products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+  res.textContent = matches.length ? matches.map(p=>p.name).join('  ·  ') : 'No results found';
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ document.getElementById('searchOverlay').classList.remove('active'); }});
+
+// ── MOBILE NAV ───────────────────────────────────────────
+function toggleMobileNav(){
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('active');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+function closeAll(){
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+}
+
+// ── TOAST ────────────────────────────────────────────────
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ── QUICK VIEW ───────────────────────────────────────────
+function quickView(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  showToast(`Viewing: ${p.name} — ₦${fmt(p.price)}`);
+}
+
+// ── NEWSLETTER ───────────────────────────────────────────
+function handleNewsletter(e){
+  e.preventDefault();
+  showToast('You\'re in! Welcome to the movement 🔥');
+  e.target.reset();
+}
+
+// ── SCROLL ANIMATIONS ────────────────────────────────────
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){ en.target.style.opacity='1'; en.target.style.transform='translateY(0)'; }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.product-card,.testi-card,.featured-card,.trust-item').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
